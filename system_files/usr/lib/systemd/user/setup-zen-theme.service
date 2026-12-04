@@ -12,7 +12,7 @@ profile=\"$(find \"$dir\" -maxdepth 1 -type d -name '*Default (release)' 2>/dev/
 link=\"$profile/chrome/userChrome.css\"; \
 mkdir -p \"$(echo \"$profile\"/chrome)\"; \
 if [ ! -e \"$link\" ]; then \
-ln -s \"%h/.config/DankMaterialShell/zen.css\" \"$link\"; \
+ln -s \"%h/.config/dms/zen.css\" \"$link\"; \
 fi"
 
 [Install]

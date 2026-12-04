@@ -1,7 +1,7 @@
 [Unit]
 Description=Timer for DMS plugins Update
 # This service will only execute for a user with an existing plugins directory
-ConditionPathExists=%h/.config/DankMaterialShell/plugins/
+ConditionPathExists=%h/.config/dms/plugins/
 
 [Timer]
 OnBootSec=5m

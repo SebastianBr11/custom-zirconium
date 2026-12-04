@@ -1,6 +1,6 @@
 [Unit]
 Description=Installs useful DMS plugins
-ConditionPathExists=!%h/.config/DankMaterialShell/plugins/
+ConditionPathExists=!%h/.config/dms/plugins/
 
 [Service]
 ExecStart=dms plugins install calculator
