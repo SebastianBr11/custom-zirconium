@@ -4,10 +4,7 @@ ConditionPathExists=!%h/.config/DankMaterialShell/plugins/
 
 [Service]
 ExecStart=dms plugins install calculator
-ExecStart=dms plugins install dankBatteryAlerts
 ExecStart=dms plugins install dankKDEConnect
-ExecStart=dms plugins install fullscreenPowerMenu
-ExecStart=dms plugins install emojiLauncher
 Type=oneshot
 RemainAfterExit=true
 
