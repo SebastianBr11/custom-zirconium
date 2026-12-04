@@ -26,3 +26,7 @@ uninstall-kitty:
 find-wallpapers:
     #!/usr/bin/env bash
     open https://github.com/snowarch/iNiR-Walls/
+
+use-topgrade-config:
+    #!/usr/bin/env bash
+    ln -sf /etc/topgrade.toml ~/.config/topgrade.toml

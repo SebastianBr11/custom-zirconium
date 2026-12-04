@@ -1,0 +1,15 @@
+[misc]
+# Ignore failures for these steps
+# ignore_failures = ["powershell"]
+# Don't ask for confirmations (no default value)
+# assume_yes = true
+
+only = ["system", "distrobox", "flatpak", "gearlever", "mise", "dms_plugins"]
+no_self_update = true
+
+[linux]
+# If `bootc` is available and this configuration entry is set to true,
+# use it to do the update
+# Will also supersede distribution package managers and rpm-ostree if enabled
+# (default: false)
+bootc = true
