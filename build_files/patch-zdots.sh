@@ -3,7 +3,7 @@ echo "Patching zdots"
 SHARE_PATH=/usr/share
 CTX_SHARE_PATH=/ctx/system/usr/share
 
-export ZDOTS_DMS_SESSION=$SHARE_PATH/zirconium/zdots/private_dot_local/state/dms/session.json
+export ZDOTS_DMS_SESSION=$SHARE_PATH/zirconium/zdots/private_dot_local/state/DankMaterialShell/session.json
 export CUSTOM_DOTS_DMS_SESSION=$CTX_SHARE_PATH/custom-zirconium/cz-dotfiles/.local/state/dms/session-patch.json
 
 echo "Patching DankMaterialShell session with"
