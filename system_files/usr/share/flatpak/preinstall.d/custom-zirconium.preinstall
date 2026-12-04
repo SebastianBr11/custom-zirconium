@@ -22,6 +22,10 @@ IsRuntime=false
 Branch=stable
 IsRuntime=false
 
+[Flatpak Preinstall com.usebottles.bottles]
+Branch=stable
+IsRuntime=false
+
 [Flatpak Preinstall org.gnome.clocks]
 Branch=stable
 IsRuntime=false
@@ -75,6 +79,10 @@ Branch=stable
 IsRuntime=false
 
 [Flatpak Preinstall org.gnome.Papers]
+Branch=stable
+IsRuntime=false
+
+[Flatpak Preinstall io.github.peazip.PeaZip]
 Branch=stable
 IsRuntime=false
 
