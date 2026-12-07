@@ -17,7 +17,8 @@ dnf5 install -y \
   yq \
   clisp sbcl \
   zenity \
-  podman-compose
+  podman-compose \
+  wireshark
 
 # Use a COPR Example:
 #
