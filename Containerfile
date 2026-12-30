@@ -1,3 +1,21 @@
+FROM rust:latest AS niri-build
+
+RUN apt-get update && apt-get install -y \
+    clang libpipewire-0.3-dev libinput-dev \
+    libudev-dev libxkbcommon-dev libdisplay-info-dev \
+    libseat-dev libgbm-dev
+
+RUN git clone https://github.com/GGEZUS/niri-tablet /src/niri-tablet \
+    && cd /src/niri-tablet && git checkout v26.12.25
+
+RUN git clone https://github.com/niri-wm/niri /src/niri \
+    && cd /src/niri && git checkout v26.12
+
+RUN cd /src/niri \
+    && for p in /src/niri-tablet/pkg/*.patch; do patch -Np1 < "$p"; done \
+    && cargo build --release
+
+
 # Allow build scripts to be referenced without being copied into the final image
 FROM scratch AS ctx
 COPY build_files /
@@ -35,6 +53,9 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/log \
     --mount=type=tmpfs,dst=/tmp \
     /ctx/build.sh
+
+# Add patched niri binary, /usr/local/bin is prioritized over /usr/bin
+COPY --from=niri-build /src/niri/target/release/niri /usr/local/bin/niri   
 
 ### LINTING
 ## Verify final image and contents are correct.
