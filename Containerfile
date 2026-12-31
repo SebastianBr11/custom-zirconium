@@ -1,9 +1,12 @@
-FROM rust:latest AS niri-build
+FROM fedora:44 AS niri-build
 
-RUN apt-get update && apt-get install -y \
-    clang libpipewire-0.3-dev libinput-dev \
-    libudev-dev libxkbcommon-dev libdisplay-info-dev \
-    libseat-dev libgbm-dev
+RUN dnf install -y git patch rust cargo
+
+RUN dnf install -y \
+    gcc libudev-devel libgbm-devel libxkbcommon-devel \
+    wayland-devel libinput-devel dbus-devel systemd-devel \
+    libseat-devel pipewire-devel pango-devel cairo-gobject-devel \
+    clang libdisplay-info-devel
 
 RUN git clone https://github.com/GGEZUS/niri-tablet /src/niri-tablet \
     && cd /src/niri-tablet && git checkout v26.12.25
