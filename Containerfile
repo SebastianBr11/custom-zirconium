@@ -54,8 +54,8 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=tmpfs,dst=/tmp \
     /ctx/build.sh
 
-# Add patched niri binary, /usr/local/bin is prioritized over /usr/bin
-COPY --from=niri-build /src/niri/target/release/niri /usr/local/bin/niri   
+# Add patched niri binary, overriding the existing one in /usr/bin
+COPY --from=niri-build /src/niri/target/release/niri /usr/bin/niri   
 
 ### LINTING
 ## Verify final image and contents are correct.
